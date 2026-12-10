@@ -6,6 +6,7 @@ plugins:
   - rubocop-rspec
 AllCops:
   NewCops: enable
+  SuggestExtensions: false
 Style/FrozenStringLiteralComment:
   Enabled: false
 Style/Documentation:
