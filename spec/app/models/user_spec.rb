@@ -24,7 +24,12 @@ describe User, type: :model do
       user = create(:user)
       token = user.generate_auth_token
 
-      payload = JWT.decode(token, Rails.application.secret_key_base).first
+      payload = JWT.decode(
+        token,
+        Rails.application.credentials.dig(:jwt, :secret),
+        true,
+        algorithm: 'HS256'
+      ).first
 
       expect(payload['user_id']).to eq(user.id.to_s)
     end
@@ -33,7 +38,12 @@ describe User, type: :model do
       user = create(:user)
       token = user.generate_auth_token
 
-      payload = JWT.decode(token, Rails.application.secret_key_base).first
+      payload = JWT.decode(
+        token,
+        Rails.application.credentials.dig(:jwt, :secret),
+        true,
+        algorithm: 'HS256'
+      ).first
 
       expect(payload['exp']).to be_within(5).of(24.hours.from_now.to_i)
     end
