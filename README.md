@@ -8,9 +8,10 @@ Frontend code has its own repository, [WriteOn-Web](https://github.com/trinaldi/
 ## Installing
 
 ```sh
-Ruby 4.0.5
-Rails 8.0.5
-MongoDB 8.0.34
+Ruby 4.0.10
+Rails 8.0.5.2
+mongoid (9.1.3)
+MongoDB Atlas (for production)
 ```
 
 are the requisites. Having said that, use `bundler` to install the dependencies:
