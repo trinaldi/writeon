@@ -16,6 +16,7 @@ class User
   validates :password_digest, presence: true
 
   def generate_auth_token
-    Auth::JwtEncoder.call(self)
+    payload = { user_id: id.to_s, exp: 24.hours.from_now.to_i }
+    JWT.encode(payload, Rails.application.secret_key_base)
   end
 end
