@@ -58,7 +58,7 @@ GEM
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
       railties (>= 6.1)
-    drb (2.3.0)
+    drb (2.3.1)
     erb (6.1.0)
     erubi (1.13.1)
     factory_bot (6.7.0)
@@ -123,7 +123,7 @@ GEM
     mongoid-rspec (4.4.1)
       mongoid (>= 3.0, < 10.0)
       mongoid-compatibility (>= 0.5.1)
-    mongoid-slug (7.2.0)
+    mongoid-slug (7.2.1)
       mongoid (>= 7.0)
       stringex (~> 2.0)
     msgpack (1.8.8)
@@ -351,7 +351,7 @@ CHECKSUMS
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   dotenv (3.2.0) sha256=e375b83121ea7ca4ce20f214740076129ab8514cd81378161f11c03853fe619d
   dotenv-rails (3.2.0) sha256=657e25554ba622ffc95d8c4f1670286510f47f2edda9f68293c3f661b303beab
-  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
+  drb (2.3.1) sha256=97bcea6914e9a796ba04985aee24d56252d56e42021d791d6335d4a839caf63d
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
   factory_bot (6.7.0) sha256=9cd9c5ae97939e900631b401d8a5e0b4e67a411e497aa47be83c897f8104299a
@@ -384,7 +384,7 @@ CHECKSUMS
   mongoid (9.1.3) sha256=43484e0450b4fac5d2065e732b10a7334b57dd27ee698172fc2071157532746b
   mongoid-compatibility (1.1.1) sha256=b09e04343240ee7a05fdd6f305080361521c39113c5c047b1e893a4c4db9493c
   mongoid-rspec (4.4.1) sha256=673f3e46f92bae8725ebc963a190dda46b0a039621a140b7b81c24e9a7b18816
-  mongoid-slug (7.2.0) sha256=bf09ce163524c8881998db50f0c9068140ea355ca3bc2ac47b778bb99b264762
+  mongoid-slug (7.2.1) sha256=1f6b8be5e01ee688a9c36eea405856675f37e269e6c2761c742466016cdcd999
   msgpack (1.8.8) sha256=c7eab4ba08d2b272bf1d8bf1c2f9342b90d8e7a230efd2bf66389052f123320e
   mutex_m (0.3.0) sha256=cfcb04ac16b69c4813777022fdceda24e9f798e48092a2b817eb4c0a782b0751
   nio4r (2.7.5) sha256=6c90168e48fb5f8e768419c93abb94ba2b892a1d0602cb06eef16d8b7df1dca1
