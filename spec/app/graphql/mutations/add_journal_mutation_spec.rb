@@ -3,111 +3,94 @@ require 'rails_helper'
 describe 'Add Journal to day mutation', type: :request do
   include_context 'with GraphQL Client'
 
+  let!(:day) { create(:day) }
+  let(:my_journal) { build(:journal) }
+
   let(:query) do
     <<-GRAPHQL
-      mutation AddJournal( $content: String!, $dayId: String! ) {
-        addJournal(input: { content: $content, dayId: $dayId}) {
-          clientMutationId
-          errors
-          journal {
-            id
-            content
-          }
+    mutation AddJournal($dayId: ID!, $content: String!) {
+      addJournal(input: { dayId: $dayId, content: $content }) {
+        clientMutationId
+        errors
+        journal {
+          id
+          content
         }
       }
+    }
     GRAPHQL
   end
 
-  context 'when a new journal is created' do
-    let(:my_day) { create(:day, date: Date.new(2026, 3, 25)) }
-    let(:my_journal) { build(:journal) }
+  let(:data) { graph_response['data']['addJournal'] }
 
-    before do
-      post_graph(
-        query,
-        { content: my_journal.content, dayId: my_day.id.to_s },
-        context: { current_user: my_day.user }
-      )
-    end
+  def post_add_journal(authenticated: true, day_id: day.id.to_s, content: my_journal.content)
+    context = authenticated ? { current_user: day.user } : {}
 
-    it 'creates with the correct day and content' do
-      expect(graph_response['data']['addJournal']['journal']).to include({
-                                                                           'content' => my_journal.content
-                                                                         })
+    post_graph(
+      query,
+      { dayId: day_id, content: content },
+      context: context
+    )
+  end
+
+  context 'when user is not authenticated' do
+    it 'returns a not authenticated error' do
+      post_add_journal(authenticated: false)
+
+      expect(graph_response['errors'].first['message']).to eq('Not authenticated')
     end
   end
 
-  context 'when a user does not own the day' do
-    let(:user) { create(:user) }
-    let(:my_day) { create(:day) }
-    let(:my_journal) { build(:journal) }
+  context 'when user is authenticated' do
+    context 'when a new journal is created' do
+      it 'creates with the correct day and content' do
+        post_add_journal
 
-    before do
-      post_graph(
-        query,
-        { content: my_journal.content, dayId: my_day.id.to_s },
-        context: { current_user: user }
-      )
+        expect(day.reload.journal.content).to eq(my_journal.content)
+        expect(data['journal']['content']).to eq(my_journal.content)
+        expect(data['errors']).to be_empty
+      end
     end
 
-    it 'does not create a new journal' do
-      expect(graph_response['data']['addJournal']['journal']).to be_nil
-      expect(graph_response['data']['addJournal']['errors']).to include('Day not found')
-    end
-  end
+    context 'when user does not own the day' do
+      let!(:another_day) { create(:day) }
 
-  context 'when journal content is blank' do
-    let(:my_day) { create(:day) }
-    let(:my_journal) { build(:journal, content: '') }
+      it 'does not create a new journal' do
+        post_add_journal(day_id: another_day.id.to_s)
 
-    before do
-      post_graph(
-        query,
-        { content: my_journal.content, dayId: my_day.id.to_s },
-        context: { current_user: my_day.user }
-      )
+        expect(data['journal']).to be_nil
+        expect(data['errors']).to include('Day not found')
+      end
     end
 
-    it 'returns a validation error' do
-      expect(graph_response['errors'].first['message']).to include('Validation of Day failed')
-    end
-  end
+    context 'when journal content is blank' do
+      it 'returns a validation error' do
+        post_add_journal(content: '')
 
-  context 'when day does not exist' do
-    let(:my_day) { create(:day) }
-    let(:journal) { build(:journal) }
-
-    before do
-      post_graph(
-        query,
-        { content: journal.content, dayId: BSON::ObjectId.new.to_s },
-        context: { current_user: my_day.user }
-      )
+        expect(data['journal']).to be_nil
+        expect(data['errors']).to include("Content can't be blank")
+      end
     end
 
-    it 'returns a day not found error' do
-      payload = graph_response['data']['addJournal']
+    context 'when day does not exist' do
+      it 'returns a day not found error' do
+        post_add_journal(day_id: 'invalid_id')
 
-      expect(payload['journal']).to be_nil
-      expect(payload['errors']).to include('Day not found')
-    end
-  end
-
-  context 'when day already has a journal' do
-    let(:my_day) { create(:day) }
-    let(:existing_journal) { create(:journal, day: my_day) }
-
-    before do
-      post_graph(
-        query,
-        { content: 'Something awful', dayId: my_day.id.to_s },
-        context: { current_user: my_day.user }
-      )
+        expect(data['journal']).to be_nil
+        expect(data['errors']).to include('Day not found')
+      end
     end
 
-    it 'updates the existing embedded journal' do
-      expect(graph_response['data']['addJournal']['journal']['content']).to eq('Something awful')
-      expect(my_day.reload.journal.content).to eq('Something awful')
+    context 'when day already has a journal' do
+      let!(:day) { create(:day, journal: { content: 'Old content' }) }
+
+      it 'updates the existing embedded journal' do
+        post_add_journal(content: 'Something awful')
+
+        expect(day.reload.journal.content).to eq('Something awful')
+        expect(data['journal']['content']).to eq('Something awful')
+        expect(data['errors']).to be_empty
+      end
     end
   end
 end
