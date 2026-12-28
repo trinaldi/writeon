@@ -120,7 +120,7 @@ describe 'Days Query', type: :request do
 
     it 'returns days ordered by date descending' do
       dates = graph_response.dig(:data, 'days', 'nodes').pluck('date')
-      expected_dates = days.sort_by(&:date).reverse.first(5).map { |d| d.date.to_s }
+      expected_dates = days.sort_by(&:date).last(5).reverse.map { |d| d.date.to_s }
 
       expect(dates).to eq(expected_dates)
     end
@@ -148,7 +148,7 @@ describe 'Days Query', type: :request do
 
       post_graph(next_query, context: { current_user: user })
 
-      second_cursor = graph_response.dig(:data, 'days', 'pageInfo', 'endCursor')
+      graph_response.dig(:data, 'days', 'pageInfo', 'endCursor')
 
       expect(graph_response.dig(:data, 'days', 'nodes').size).to eq(5)
       expect(graph_response.dig(:data, 'days', 'pageInfo', 'hasNextPage')).to be(false)
