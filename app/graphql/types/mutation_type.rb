@@ -10,12 +10,14 @@ module Types
     field :add_user, mutation: Mutations::AddUser
     field :toggle_affirmation, mutation: Mutations::ToggleAffirmation
     field :login_user, mutation: Mutations::LoginUser
-    field :update_movie_review, mutation: Mutations::UpdateMovieReview
+    field :delete_mood, mutation: Mutations::DeleteMood
+    field :delete_movie, mutation: Mutations::DeleteMovie
+    field :delete_note, mutation: Mutations::DeleteNote
+    field :delete_todo, mutation: Mutations::DeleteTodo
     field :update_mood, mutation: Mutations::UpdateMood
+    field :update_movie, mutation: Mutations::UpdateMovie
+    field :update_movie_review, mutation: Mutations::UpdateMovieReview
     field :update_note, mutation: Mutations::UpdateNote
     field :update_todo, mutation: Mutations::UpdateTodo
-    field :delete_todo, mutation: Mutations::DeleteTodo
-    field :delete_note, mutation: Mutations::DeleteNote
-    field :delete_mood, mutation: Mutations::DeleteMood
   end
 end
