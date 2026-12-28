@@ -4,7 +4,7 @@ class Note
 
   before_create :set_happened_at
 
-  field :happened_at, type: Time
+  field :happened_at, type: Time, default: -> { Time.zone.now }
   field :content, type: String
 
   embedded_in :journal
