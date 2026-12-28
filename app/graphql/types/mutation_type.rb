@@ -11,7 +11,9 @@ module Types
     field :toggle_affirmation, mutation: Mutations::ToggleAffirmation
     field :login_user, mutation: Mutations::LoginUser
     field :update_movie_review, mutation: Mutations::UpdateMovieReview
+    field :update_note, mutation: Mutations::UpdateNote
     field :update_todo, mutation: Mutations::UpdateTodo
     field :delete_todo, mutation: Mutations::DeleteTodo
+    field :delete_note, mutation: Mutations::DeleteNote
   end
 end
