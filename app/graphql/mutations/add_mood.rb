@@ -1,6 +1,6 @@
 module Mutations
   class AddMood < Mutations::BaseMutation
-    argument :day_id, String, required: true, description: 'Day ID'
+    argument :day_id, ID, required: true, description: 'Day ID'
     argument :mood, String, required: true, description: 'Current Mood'
 
     field :errors, [String], null: false
@@ -10,9 +10,13 @@ module Mutations
       authenticate_user!
 
       day = current_user.days.find(day_id)
-      day.build_mood(mood: mood)
-      day.save
-      { day: day.persisted? ? day : nil, errors: day.errors.full_messages }
+      mood_record = day.build_mood(mood: mood)
+      success = day.save
+
+      {
+        day: success ? day : nil,
+        errors: success ? [] : mood_record.errors.full_messages
+      }
     rescue Mongoid::Errors::DocumentNotFound
       { day: nil, errors: ['Day not found'] }
     end

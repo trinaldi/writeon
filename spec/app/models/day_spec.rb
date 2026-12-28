@@ -10,7 +10,6 @@ describe Day, type: :model do
   it { is_expected.to validate_presence_of(:date) }
   it { is_expected.to validate_uniqueness_of(:date).scoped_to(:user_id) }
 
-  # rubocop:disable-next RSpec/ExampleLength
   it 'does not allow duplicate date for the same user' do
     user = create(:user)
     today = Time.zone.today

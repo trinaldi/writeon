@@ -32,3 +32,6 @@ Metrics/BlockLength:
     - 'spec/**/*'
 GraphQL/DefaultForOptionalArgument:
   Enabled: false
+RSpec/ExampleLength:
+  Exclude:
+    - 'spec/**/*'

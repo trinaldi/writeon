@@ -23,10 +23,17 @@ FactoryBot.define do
       end
     end
 
+    trait :with_mood do
+      after(:build) do |day|
+        day.build_mood(mood: build(:mood).mood)
+      end
+    end
+
     trait :full do
       with_todos
       with_journal
       with_movies
+      with_mood
     end
   end
 end
