@@ -3,7 +3,6 @@ require 'rails_helper'
 describe 'Update to do mutation', type: :request do
   include_context 'with GraphQL Client'
 
-  let!(:user) { create(:user) }
   let!(:day) { create(:day, todos: [{ task: 'update me', done: false }]) }
   let(:query) do
     <<-GRAPHQL
@@ -34,7 +33,7 @@ describe 'Update to do mutation', type: :request do
   context 'when to do is updated' do
     before do
       post_graph(query, { dayId: day.id.to_s, todoId: day.todos.first.id.to_s, done: true },
-                 context: { current_user: user })
+                 context: { current_user: day.user })
     end
 
     it 'correctly updates it' do
@@ -43,7 +42,8 @@ describe 'Update to do mutation', type: :request do
 
     context 'when day is not found' do
       before do
-        post_graph(query, { dayId: 'invalid_id', todoId: 'invalid_id', done: true }, context: { current_user: user })
+        post_graph(query, { dayId: 'invalid_id', todoId: 'invalid_id', done: true },
+                   context: { current_user: day.user })
       end
 
       it 'returns an error' do
@@ -53,7 +53,7 @@ describe 'Update to do mutation', type: :request do
 
     context 'when todo is not found' do
       before do
-        post_graph(query, { dayId: day.id.to_s, todoId: 'invalid_id', done: true }, context: { current_user: user })
+        post_graph(query, { dayId: day.id.to_s, todoId: 'invalid_id', done: true }, context: { current_user: day.user })
       end
 
       it 'returns an error' do

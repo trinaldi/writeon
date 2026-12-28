@@ -9,11 +9,11 @@ module Mutations
 
     def resolve(todo_id:, done:, day_id:)
       authenticate_user!
-      day = Day.find(day_id)
+      day = current_user.days.find(day_id)
       todo = day.todos.find(todo_id)
-      todo.update(done: done)
+      success = todo.update(done: done)
 
-      { day: day.persisted? ? day : nil, errors: day.errors.full_messages }
+      { day: success ? day : nil, errors: success ? [] : todo.errors.full_messages }
     rescue Mongoid::Errors::DocumentNotFound
       { day: nil, errors: ['Record not found'] }
     end
