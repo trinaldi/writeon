@@ -11,5 +11,6 @@ module Types
     field :login_user, mutation: Mutations::LoginUser
     field :update_movie_review, mutation: Mutations::UpdateMovieReview
     field :update_todo, mutation: Mutations::UpdateTodo
+    field :delete_todo, mutation: Mutations::DeleteTodo
   end
 end
