@@ -1,6 +1,6 @@
 module Mutations
   class AddDay < Mutations::BaseMutation
-    argument :date, GraphQL::Types::ISO8601Date, required: true
+    argument :date, GraphQL::Types::ISO8601Date, required: false
     field :errors, [String], null: false
     field :day, Types::DayType, null: true
 

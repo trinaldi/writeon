@@ -1,10 +1,11 @@
 module Resolvers
   class DaysResolver < BaseResolver
-    type [Types::DayType], null: false
+    type Types::DayType.connection_type, null: false
 
     def resolve
       authenticate_user!
-      Day.all.to_a
+
+      current_user.days.order_by(date: :desc)
     end
   end
 end
