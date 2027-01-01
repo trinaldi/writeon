@@ -1,13 +1,19 @@
-FROM ruby:4.0.10-alpine3.24
+FROM ruby:4.1.0-slim-bookworm
 
-RUN apk add --no-cache --no-progress \
-  build-base git tzdata yaml yaml-dev coreutils
+RUN apt-get update && apt-get install -y --no-install-recommends \
+  build-essential \
+  git \
+  tzdata \
+  libyaml-dev \
+  libffi-dev \
+  pkg-config \
+  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY Gemfile Gemfile.lock ./
 
-RUN gem install bundler -v 4.0.13
+RUN gem install bundler -v 4.1.4
 
 RUN bundle install
 
